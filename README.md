@@ -1,139 +1,89 @@
-# AscentLabs-Task1-IPL-Stats-Explorer-
-
 # IPL Stats Explorer - Data Analysis Project
 
 ## Project Overview
+IPL Stats Explorer is a Python-based data analysis project that explores Indian Premier League (IPL) match statistics using Pandas, NumPy, Matplotlib and Seaborn.
 
-IPL Stats Explorer is a Python-based Exploratory Data Analysis (EDA) project that analyses Indian Premier League (IPL) match data to identify patterns and insights related to team performance, player achievements, scoring trends, and stadium statistics.
-
-The project uses Python libraries such as Pandas, NumPy, Matplotlib, and Seaborn to process datasets and create meaningful visualizations.
+The project analyses team performance, season-wise scoring trends, high-scoring venues and Player of the Match awards through data analysis and visualization.
 
 ## Objectives
-
-- Identify the most successful IPL team based on total wins.
-- Analyse average first-innings scores across different IPL seasons.
-- Identify the highest-scoring IPL venues.
-- Find the top 10 players with the most Player of the Match awards.
-- Visualize cricket statistics using graphs and charts.
+- Analyse team-wise IPL victories.
+- Calculate average first-innings scores across seasons.
+- Identify high-scoring IPL venues.
+- Find players with the most Player of the Match awards.
+- Present insights through graphical visualizations.
 
 ## Technologies Used
-
 - Python
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
-- Pathlib
+- Jupyter Notebook / VS Code
 
-## Dataset Description
+## Dataset
+**File:** `ipl_matches.csv`
 
-The project uses two datasets:
-
-### 1. matches.csv
-
-Contains match-level information, including:
-
-- Match ID
+The dataset contains IPL match information, including:
 - Season
 - Teams
-- Venue
 - Winner
+- Venue
+- First Innings Runs
+- Second Innings Runs
 - Player of the Match
-- Match Date
 
-### 2. deliveries.csv
+## Analysis and Visualizations
 
-Contains ball-by-ball information, including:
-
-- Match ID
-- Innings
-- Total Runs
-- Delivery Details
-
-## Project Structure
-
-```text
-IPL-Stats-Explorer/
-│
-├── ipl_stats_explorer.py
-├── matches.csv
-├── deliveries.csv
-├── README.md
-└── .gitignore
-```
-
-## Analysis Performed
-
-### 1. Team-wise Wins Analysis
-
-Identifies the top 10 IPL teams based on the total number of matches won.
+### 1. Team-wise Wins
+Identifies the most successful IPL teams based on total victories.
 
 ### 2. Season-wise Scoring Analysis
+Calculates and visualizes average first-innings scores across IPL seasons.
 
-Calculates and compares average first-innings scores across different IPL seasons.
+### 3. High-Scoring Venues
+Identifies venues with the highest average runs per innings.
 
-### 3. Venue-wise Scoring Analysis
-
-Identifies high-scoring IPL venues based on average runs per innings, considering venues with at least 20 innings records.
-
-### 4. Player Performance Analysis
-
-Identifies the top 10 players with the highest number of Player of the Match awards.
-
-## Data Visualizations
-
-The project generates the following visualizations:
-
-1. Top 10 IPL Teams by Total Wins - Bar Chart.
-2. Average First Innings Score Across IPL Seasons - Line Chart.
-3. Top 10 High-Scoring IPL Venues - Bar Chart.
-4. Top 10 Players with Most Player of the Match Awards - Bar Chart.
+### 4. Player of the Match Analysis
+Displays the top 10 players with the most Player of the Match awards.
 
 ## Installation and Execution
 
-### Step 1: Clone the Repository
-
+**1. Clone the repository**
 ```bash
-git clone https://github.com/USERNAME/IPL-Stats-Explorer.git
+git clone YOUR_REPOSITORY_URL
 ```
 
-### Step 2: Navigate to the Project Directory
-
-```bash
-cd IPL-Stats-Explorer
-```
-
-### Step 3: Install Required Libraries
-
+**2. Install dependencies**
 ```bash
 pip install pandas numpy matplotlib seaborn
 ```
 
-### Step 4: Run the Python Script
-
+**3. Run the project**
 ```bash
-python ipl_stats_explorer.py
+python Task1.py
 ```
 
-Ensure that both CSV datasets are available in the project directory before running the script.
+Make sure `ipl_matches.csv` is available in the same folder as `Task1.py`.
 
-## Key Concepts Demonstrated
-
-- Data loading and preprocessing
-- Missing value detection
-- Data filtering and grouping
-- Data aggregation using sum, mean, and count
-- Merging multiple datasets
-- Exploratory Data Analysis
-- Data visualization
-- Python file handling
+## Project Outcomes
+- Analysed IPL match statistics.
+- Identified team performance trends.
+- Explored season-wise scoring patterns.
+- Compared venue-wise scoring averages.
+- Visualized player achievements.
 
 ## Conclusion
-
-IPL Stats Explorer demonstrates the application of Python in analysing real-world cricket datasets and extracting meaningful insights.
-
-The project explores team performance, seasonal scoring trends, venue statistics, and individual player achievements through data analysis and visualization.
+This project demonstrates practical applications of Python in sports data analytics. It helped develop skills in data cleaning, data manipulation, statistical analysis and data visualization.
 
 ## Author
-
 **Satyam Mishra**
+
+B.Tech – Artificial Intelligence and Machine Learning
+
+Thakur College of Engineering and Technology
+
+GitHub: https://github.com/Satyam24005
+
+---
+
+*Ascent Labs Internship – Task 1 | IPL Stats Explorer*
