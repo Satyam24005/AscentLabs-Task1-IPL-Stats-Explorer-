@@ -4,56 +4,33 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
-from IPython.display import display
 
 sns.set_style("whitegrid")
 
-DATA_FOLDER = Path(__file__).parent
+DATA_FILE = Path("ipl_matches.csv")
 
-folder = Path(DATA_FOLDER)
+if not DATA_FILE.exists():
+    raise FileNotFoundError(
+        "ipl_matches.csv not found. Keep the CSV file in the same folder as this script."
+    )
 
-matches_file = next(
-    (p for p in folder.rglob("*")
-     if p.is_file() and p.name.lower() == "matches.csv"),
-    None
-)
-
-deliveries_file = next(
-    (p for p in folder.rglob("*")
-     if p.is_file() and p.name.lower() == "deliveries.csv"),
-    None
-)
-
-if matches_file is None or deliveries_file is None:
-    raise FileNotFoundError("CSV files not found. Check DATA_FOLDER.")
-
-matches = pd.read_csv(matches_file)
-deliveries = pd.read_csv(deliveries_file)
+matches = pd.read_csv(DATA_FILE)
 
 matches.columns = matches.columns.str.strip().str.lower()
-deliveries.columns = deliveries.columns.str.strip().str.lower()
 
-match_id_col = "id" if "id" in matches.columns else "match_id"
-innings_col = "inning" if "inning" in deliveries.columns else "innings"
-
-print("Matches Dataset:")
+print("IPL MATCHES DATASET")
 print(matches.head())
 
-print("Deliveries Dataset:")
-print(deliveries.head())
+print("\nDataset Shape:", matches.shape)
 
-print("\nMatches Shape:", matches.shape)
-print("Deliveries Shape:", deliveries.shape)
-
-print("\nMissing Values in Matches:")
+print("\nMissing Values:")
 print(matches.isnull().sum())
 
-print("\nMissing Values in Deliveries:")
-print(deliveries.isnull().sum())
+# 1. Team-wise Wins
 
 team_wins = matches["winner"].dropna().value_counts()
 
-print("\nTeam-wise Wins:")
+print("\nTEAM-WISE WINS")
 print(team_wins)
 
 print("\nMost Successful Team:", team_wins.index[0])
@@ -68,41 +45,13 @@ plt.xticks(rotation=45, ha="right")
 plt.tight_layout()
 plt.show()
 
-if "season" in matches.columns:
-    matches["season_analysis"] = matches["season"]
-else:
-    matches["season_analysis"] = pd.to_datetime(
-        matches["date"], errors="coerce"
-    ).dt.year
+# 2. Average First Innings Score by Season
 
-first_innings = deliveries[
-    deliveries[innings_col] == 1
-]
-
-first_scores = first_innings.groupby(
-    "match_id"
-)["total_runs"].sum().reset_index()
-
-first_scores.columns = ["match_id", "first_innings_score"]
-
-season_data = matches[
-    [match_id_col, "season_analysis"]
-].copy()
-
-season_data.columns = ["match_id", "season"]
-
-season_scores = pd.merge(
-    season_data,
-    first_scores,
-    on="match_id",
-    how="inner"
-)
-
-season_average = season_scores.groupby(
+season_average = matches.groupby(
     "season"
-)["first_innings_score"].mean()
+)["first_innings_runs"].mean()
 
-print("\nAverage First Innings Score by Season:")
+print("\nAVERAGE FIRST INNINGS SCORE BY SEASON")
 print(season_average.round(2))
 
 plt.figure(figsize=(12, 6))
@@ -115,38 +64,32 @@ plt.grid(True)
 plt.tight_layout()
 plt.show()
 
-innings_scores = deliveries[
-    deliveries[innings_col].isin([1, 2])
-].groupby(
-    ["match_id", innings_col]
-)["total_runs"].sum().reset_index()
+# 3. Top 10 High-Scoring Venues
 
-venue_data = matches[
-    [match_id_col, "venue"]
-].copy()
+innings_data = pd.concat([
+    matches[["venue", "first_innings_runs"]].rename(
+        columns={"first_innings_runs": "runs"}
+    ),
+    matches[["venue", "second_innings_runs"]].rename(
+        columns={"second_innings_runs": "runs"}
+    )
+])
 
-venue_data.columns = ["match_id", "venue"]
-
-venue_scores = pd.merge(
-    innings_scores,
-    venue_data,
-    on="match_id",
-    how="inner"
-)
-
-venue_average = venue_scores.groupby(
+venue_average = innings_data.groupby(
     "venue"
-)["total_runs"].agg(["mean", "count"])
+)["runs"].agg(["mean", "count"])
 
 venue_average = venue_average[
     venue_average["count"] >= 20
 ].sort_values("mean", ascending=False)
 
-print("\nTop 10 High-Scoring Venues:")
+print("\nTOP 10 HIGH-SCORING VENUES")
 print(venue_average.head(10).round(2))
 
 plt.figure(figsize=(12, 6))
-venue_average.head(10)["mean"].plot(kind="bar", color="orange")
+venue_average.head(10)["mean"].plot(
+    kind="bar", color="orange"
+)
 plt.title("Top 10 High-Scoring IPL Venues")
 plt.xlabel("Venue")
 plt.ylabel("Average Runs Per Innings")
@@ -154,15 +97,19 @@ plt.xticks(rotation=45, ha="right")
 plt.tight_layout()
 plt.show()
 
+# 4. Player of the Match Awards
+
 player_awards = matches[
     "player_of_match"
 ].dropna().value_counts()
 
-print("\nTop 10 Players with Most Player of the Match Awards:")
+print("\nTOP 10 PLAYERS WITH MOST PLAYER OF THE MATCH AWARDS")
 print(player_awards.head(10))
 
 plt.figure(figsize=(12, 6))
-player_awards.head(10).plot(kind="bar", color="green")
+player_awards.head(10).plot(
+    kind="bar", color="green"
+)
 plt.title("Top 10 Players with Most Player of the Match Awards")
 plt.xlabel("Players")
 plt.ylabel("Number of Awards")
@@ -170,7 +117,9 @@ plt.xticks(rotation=45, ha="right")
 plt.tight_layout()
 plt.show()
 
-print("\nFINAL FINDINGS")
+# FINAL FINDINGS
+
+print("\n========== FINAL FINDINGS ==========")
 
 print(
     f"\n1. Most winning team: {team_wins.index[0]} "
@@ -193,16 +142,5 @@ print(
     f"with {player_awards.iloc[0]} awards."
 )
 
-print("\nCONCLUSION")
 
-print("""
-IPL match data was analysed using Python and Pandas.
-Team performance, season-wise scoring trends, venue-wise
-scores and player awards were explored.
 
-Four visualizations were created using Matplotlib.
-The project demonstrates data loading, grouping, filtering,
-aggregation and data visualization.
-""")
-
-print("IPL Stats Explorer Completed Successfully!")
